@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Routes, Route, Link } from 'react-router-dom';
+import { Routes, Route, NavLink } from 'react-router-dom';
 import PageWrapper from './PageWrapper.jsx';
 import HomePage from './HomePage.jsx';
 import ProjectsPage from './ProjectsPage.jsx';
@@ -15,6 +15,13 @@ export default function App() {
     setTimeout(() => setHighlightHref(null), 3500);
   }
 
+  function navClass(href, extra='') {
+    return ({ isActive }) =>
+      [extra, isActive ? 'active' : '', highlightHref === href ? 'highlight-effect' : '']
+        .join(' ')
+        .trim();
+  }
+
   return (
     <>
       <Routes>
@@ -26,9 +33,9 @@ export default function App() {
 
       <div className="topnav">
         <nav>
-          <Link to="/" className={highlightHref === '/' ? 'highlight-effect' : ''}> home </Link>
-          <Link to="/projects" className={highlightHref === '/projects' ? 'highlight-effect' : ''}> projects </Link>
-          <Link to="/contact" className={highlightHref === '/contact' ? 'highlight-effect' : ''}> contactMe </Link>
+          <NavLink to="/" end className={navClass('/')}> home </NavLink>
+          <NavLink to="/projects" className={navClass('/projects')}> projects </NavLink>
+          <NavLink to="/contact" className={navClass('/contact', 'nav-cta')}> contact </NavLink>
         </nav>
     </div>
 

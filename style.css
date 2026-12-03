@@ -100,23 +100,6 @@ body {
     color: #a17d61;
 }
 
-/*
-@keyframes blink {
-    0%,
-    100% {
-        background-color: #e3d7bd;
-    }
-
-    50% {
-        background-color: #a17d61;
-    }
-}
-.topnav a:hover,
-.topnav a.blinking-effect {
-    animation: blink 1s linear infinite;
-}
-*/
-
 .topnav .icon {
     display: none;
 }

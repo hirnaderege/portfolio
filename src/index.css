@@ -2,6 +2,8 @@
    TOKENS
    ===================== */
 :root {
+  --accent: #9c3d22;
+  --accent-2: #4f6b4a;
   --paper: #e3d7bd;
   --ink: #a17d61;
   --ink-soft: #7a5d45;
@@ -57,26 +59,33 @@ a.body:hover {
   left: 0;
   right: 0;
   background-color: var(--paper);
-  padding: 10px 16px;
+  padding: 12px 32px;
   z-index: 100;
   display: flex;
   justify-content: flex-end;
+  border-bottom: 2px solid var(--ink-border);
 }
 
 .topnav nav {
   display: flex;
-  gap: 0;
+  gap: 3px;
 }
 
 .topnav a {
   color: var(--ink);
   font-size: 24px;
   padding: 4px 0;
+  border-bottom: 3px solid transparent;
 }
 
 .topnav a:hover,
 .topnav a.highlight-effect {
   color: var(--ink-soft);
+}
+
+.topnav a.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
 /* =====================
